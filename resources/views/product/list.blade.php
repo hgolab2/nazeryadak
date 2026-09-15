@@ -368,7 +368,9 @@
                     @elseif($shopCategoryLabel)
                         خرید {{ $shopCategoryLabel }}
                     @elseif($shopCarModel)
-                        قطعات یدکی {{ $shopCarModel }}
+                        {{-- «لوازم یدکی» نه «قطعات یدکی»: عبارتی که کاربر واقعا
+                             جستجو می‌کند (سرچ کنسول) و با title صفحه هم‌خوان است --}}
+                        لوازم یدکی {{ $shopCarModel }}
                     @elseif($title)
                         نتایج جستجوی «{{ $title }}»
                     @else

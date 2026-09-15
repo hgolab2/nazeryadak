@@ -948,7 +948,10 @@ class SeoContent
 
         return [
             'name'            => 'قطعات ' . $carName,
-            'heading'         => 'قطعات یدکی ' . $carName,
+            // «لوازم یدکی» نه «قطعات یدکی»: عبارتی که کاربر واقعا جستجو می‌کند
+            // (سرچ کنسول: «لوازم یدکی پژو»، «لوازم یدکی هایما») و کلیدواژه‌ی هدف
+            // seo:keywords-seed هم همین است؛ H1 باید با آن یکی باشد.
+            'heading'         => 'لوازم یدکی ' . $carName,
             'intro'           => static::html($introParts),
             'body'            => static::html($bodyParts),
             'faq'             => $faq,
