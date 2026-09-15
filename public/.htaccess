@@ -6,6 +6,27 @@
     RewriteEngine On
 
     # -----------------------------------------------------------------
+    # یک دامنه، یک پروتکل: https://nazeryadak.ir
+    #
+    # پیش از این هر چهار نسخه (http/https × با/بدون www) با کد ۲۰۰ باز
+    # می‌شدند؛ canonical تا حدی جبران می‌کرد ولی بودجه‌ی خزش بین چهار نسخه
+    # تقسیم می‌شد. میدل‌ور CanonicalUrl هم همین کار را می‌کند اما به
+    # SEO_FORCE_* در .env وابسته است؛ این‌جا مستقل از تنظیمات لاراول است.
+    #
+    # شرط روی HTTP_HOST عمدی است: روی لوکال (localhost) و استیجینگ هیچ
+    # ریدایرکتی رخ نمی‌دهد. X-Forwarded-Proto برای وقتی است که TLS پشت
+    # CDN/پروکسی تمام می‌شود و %{HTTPS} به سرور نمی‌رسد؛ بدون آن، حلقه‌ی
+    # ریدایرکت می‌شد.
+    # -----------------------------------------------------------------
+    RewriteCond %{HTTP_HOST} ^(www\.)?nazeryadak\.ir$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://nazeryadak.ir%{REQUEST_URI} [R=301,L]
+
+    RewriteCond %{HTTP_HOST} ^www\.nazeryadak\.ir$ [NC]
+    RewriteRule ^ https://nazeryadak.ir%{REQUEST_URI} [R=301,L]
+
+    # -----------------------------------------------------------------
     # تحویل خودکار WebP
     #
     # اگر مرورگر WebP را بپذیرد و فایل هم‌نام .webp کنار تصویر وجود داشته
@@ -113,9 +134,13 @@
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
     Header always set X-XSS-Protection "1; mode=block"
 
-    # پس از اطمینان از فعال بودن HTTPS روی کل دامنه، خط زیر را از حالت
-    # کامنت خارج کنید (فعال‌سازی زودهنگام سایت را غیرقابل دسترس می‌کند).
-    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    # HSTS: مرورگر بعد از اولین بازدید دیگر هرگز http را امتحان نمی‌کند.
+    # فقط وقتی معنا دارد که ریدایرکت http→https بالا فعال باشد (هست).
+    # includeSubDomains و preload عمدا نیستند: ساب‌دامنه‌ی بدون TLS (مثلا
+    # پنل هاست یا mail.) با آن‌ها از دسترس خارج می‌شد و preload برگشت‌ناپذیر
+    # است. بدون شرط فرستاده می‌شود: مرورگر طبق RFC 6797 این هدر را روی http
+    # نادیده می‌گیرد و شرط expr= روی LiteSpeed قابل اتکا نیست.
+    Header always set Strict-Transport-Security "max-age=31536000"
 
     Header unset X-Powered-By
     Header unset Server

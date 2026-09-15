@@ -101,6 +101,21 @@ return [
     'canonical_query_whitelist' => ['page', 'car_model'],
 
     /*
+    | کش کامل HTML صفحه‌های عمومی برای مهمان‌ها (CachePublicPage).
+    |
+    | ttl بر حسب ثانیه؛ ۱۵ دقیقه یعنی تغییر قیمتی که از رویداد مدل رد نشود
+    | (به‌روزرسانی انبوه با query builder) حداکثر ۱۵ دقیقه دیر به مهمان
+    | می‌رسد. ذخیره‌ی محصول از پنل، کش را همان لحظه باطل می‌کند.
+    | store: درایور فایل مستقل از CACHE_STORE پیش‌فرض تا کش صفحه با
+    | flush کش عمومی قاطی نشود.
+    */
+    'page_cache' => [
+        'enabled' => env('SEO_PAGE_CACHE', true),
+        'ttl'     => (int) env('SEO_PAGE_CACHE_TTL', 900),
+        'store'   => env('SEO_PAGE_CACHE_STORE', 'file'),
+    ],
+
+    /*
     | Google Search Console — همگام‌سازی خودکار عبارت‌های جستجو.
     |
     | credentials: مسیر فایل JSON یک Service Account (Google Cloud → IAM →

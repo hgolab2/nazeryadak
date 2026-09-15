@@ -34,6 +34,7 @@ use App\Http\Controllers\BaleWebhookController;
 
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ThumbnailController;
+use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\ShareDataInFrontend;
 
 /*
@@ -129,7 +130,12 @@ Route::get('/cache/thumbs/{width}/{path}', [ThumbnailController::class, 'show'])
     ->where('path', '.*')
     ->name('thumbs.show');
 
-Route::group(['namespace' => 'Frontend', 'middleware' => [ShareDataInFrontend::class]], function () {
+/*
+| CachePublicPage فقط روی مسیرهای عمومیِ فهرست‌شده در خودش اثر دارد
+| (خانه، فروشگاه، دسته، خودرو، محصول، وبلاگ، صفحه‌های ثابت) و فقط برای
+| مهمان؛ بقیه‌ی مسیرهای این گروه (سبد، پرداخت، حساب) دست‌نخورده می‌مانند.
+*/
+Route::group(['namespace' => 'Frontend', 'middleware' => [ShareDataInFrontend::class, CachePublicPage::class]], function () {
     Route::get('/payment/zarinpal/{id}', [PaymentController::class, 'request'])->name('payment.request');
     Route::get('/payment/zarinpal/callback', [PaymentController::class, 'callback'])->name('payment.callback');
 
