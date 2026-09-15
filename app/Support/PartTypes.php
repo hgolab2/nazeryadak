@@ -210,6 +210,20 @@ class PartTypes
                 'name' => 'پلوس و گردگیر', 'category' => ProductCategory::GEARBOX->value,
                 'match' => ['پلوس', 'گردگیر'], 'exclude' => [], 'keyword' => 'پلوس خودرو',
             ],
+            /*
+            | سرچ کنسول (سپتامبر ۱۴۰۵): «قیمت گیربکس تارا دستی/اتوماتیک»،
+            | «پوسته گیربکس تارا»، «گیربکس پارس/سمند/پیکان» — ده‌ها عبارت با
+            | نمایش و رتبه‌ی ۵ تا ۲۰ ولی بدون صفحه‌ی فرود. «رادیاتور» حذف شده
+            | چون عنوان رادیاتورها «… با گیربکس اتوماتیک» دارد.
+            */
+            'گیربکس' => [
+                'name' => 'گیربکس', 'category' => ProductCategory::GEARBOX->value,
+                'match' => ['گیربکس', 'جعبه دنده'], 'exclude' => ['روغن گیربکس', 'رادیاتور'], 'keyword' => 'گیربکس',
+            ],
+            'دیفرانسیل' => [
+                'name' => 'دیفرانسیل', 'category' => ProductCategory::GEARBOX->value,
+                'match' => ['دیفرانسیل'], 'exclude' => [], 'keyword' => 'دیفرانسیل',
+            ],
 
             /* --- بدنه --- */
             'سپر' => [
@@ -258,6 +272,27 @@ class PartTypes
                 'name' => 'رادیاتور بخاری', 'category' => ProductCategory::EXHAUST->value,
                 'match' => ['رادیاتور بخاری', 'موتور فن بخاری'], 'exclude' => [], 'keyword' => 'رادیاتور بخاری',
             ],
+            'اگزوز' => [
+                'name' => 'اگزوز', 'category' => ProductCategory::EXHAUST->value,
+                'match' => ['اگزوز'], 'exclude' => ['منیفولد', 'مانیفولد'], 'keyword' => 'اگزوز',
+            ],
+            'فن-رادیاتور' => [
+                'name' => 'فن رادیاتور', 'category' => ProductCategory::COOLING->value,
+                'match' => ['موتور فن', 'موتورفن', 'فن رادیاتور', 'الکتروفن'], 'exclude' => ['بخاری'], 'keyword' => 'فن رادیاتور',
+            ],
+            'هواکش' => [
+                'name' => 'هواکش', 'category' => ProductCategory::FUEL_SYSTEM->value,
+                'match' => ['هواکش'], 'exclude' => [], 'keyword' => 'هواکش موتور',
+            ],
+            'باک-بنزین' => [
+                'name' => 'باک بنزین', 'category' => ProductCategory::FUEL_SYSTEM->value,
+                'match' => ['باک '], 'exclude' => ['باکس', 'باکپسول', 'کپسول'], 'keyword' => 'باک بنزین',
+            ],
+            'رینگ-چرخ' => [
+                'name' => 'رینگ چرخ', 'category' => ProductCategory::BRAKE_SUSPENSION->value,
+                'match' => ['رینگ چرخ', 'رینگ فولادی', 'رینگ آلومینیوم', 'رینگ اسپرت', 'رینگ فابریک', 'لوگو رینگ', 'لوگورینگ'],
+                'exclude' => ['اورینگ', 'او رینگ', 'رینگ موتور', 'رینگ پیستون', 'بلبرینگ'], 'keyword' => 'رینگ چرخ',
+            ],
 
             /* --- تزئینات --- */
             'داشبورد' => [
@@ -267,6 +302,10 @@ class PartTypes
             'قالپاق-چرخ' => [
                 'name' => 'قالپاق چرخ', 'category' => ProductCategory::INTERIOR->value,
                 'match' => ['قالپاق'], 'exclude' => [], 'keyword' => 'قالپاق چرخ',
+            ],
+            'صندلی' => [
+                'name' => 'صندلی', 'category' => ProductCategory::INTERIOR->value,
+                'match' => ['صندلی'], 'exclude' => [], 'keyword' => 'صندلی خودرو',
             ],
         ];
     }
